@@ -4,44 +4,101 @@ import org.junit.jupiter.api.Test;
 
 public class SudokuTest {
 
-    /**
-     * Test for the countSolutions method with an empty 4x4 Sudoku grid.
-     * Verifies that the method returns 288 solutions for a standard 4x4 grid.
-     */
     @Test
-    public void testCountSolutionsEmpty4x4Grid() {
-        int[][] emptyGrid = new int[4][4]; // Standard 4x4 Sudoku
-        Sudoku sudoku = new Sudoku(emptyGrid);
-        assertDoesNotThrow(() -> {
-            int solutions = sudoku.countSolutions();
-            assertEquals(288, solutions, "Incorrect number of solutions for an empty 4x4 grid.");
-        });
-    }
-
-    /**
-     * Test for the countSolutions method with a grid having one empty square.
-     * Verifies that the method returns exactly one solution.
-     */
-    @Test
-    public void testCountSolutionsOneEmptySquare() {
+    void test4x4AlreadySolved() {
         int[][] grid = {
             {1, 2, 3, 4},
             {3, 4, 1, 2},
-            {2, 3, 4, 1},
-            {4, 1, 2, 0} // One empty square
+            {4, 3, 2, 1},
+            {2, 1, 4, 3}
         };
         Sudoku sudoku = new Sudoku(grid);
-        assertDoesNotThrow(() -> {
-            int solutions = sudoku.countSolutions();
-            assertEquals(1, solutions, "Incorrect number of solutions for a grid with one empty square.");
-        });
+        assertTrue(sudoku.solve());
+        assertArrayEquals(grid, sudoku.getGrid());
     }
 
-    /**
-     * Test for the countSolutions method with a non-trivial 9x9 Sudoku grid having one unique solution.
-     */
     @Test
-    public void testCountSolutionsUnique9x9Solution() {
+    void test4x4UniqueSolution() {
+        int[][] grid = {
+            {0, 2, 3, 4},
+            {3, 4, 1, 2},
+            {4, 3, 2, 0},
+            {2, 1, 4, 3}
+        };
+        Sudoku sudoku = new Sudoku(grid);
+        assertTrue(sudoku.solve());
+        assertArrayEquals(new int[][] {
+            {1, 2, 3, 4},
+            {3, 4, 1, 2},
+            {4, 3, 2, 1},
+            {2, 1, 4, 3}
+        }, sudoku.getGrid());
+    }
+
+    @Test
+    void test4x4UniqueSolution2() {
+        int[][] grid = {
+            {1, 0, 3, 0},
+            {0, 3, 0, 1},
+            {3, 0, 1, 0},
+            {0, 1, 0, 3}
+        };
+        Sudoku sudoku = new Sudoku(grid);
+        assertTrue(sudoku.solve());
+        assertArrayEquals(new int[][] {
+            {1, 2, 3, 4},
+            {4, 3, 2, 1},
+            {3, 4, 1, 2},
+            {2, 1, 4, 3}
+        }, sudoku.getGrid());
+    }
+
+    @Test
+    void test4x4MultipleSolutions() {
+        int[][] grid = {
+            {0, 0, 3, 4},
+            {3, 4, 0, 0},
+            {4, 0, 0, 0},
+            {0, 0, 4, 3}
+        };
+        Sudoku sudoku = new Sudoku(grid);
+        assertFalse(sudoku.solve());
+    }
+
+    @Test
+    void test4x4NoSolution() {
+        int[][] grid = {
+            {1, 2, 3, 4},
+            {3, 4, 0, 0},
+            {4, 0, 0, 0},
+            {2, 0, 0, 0}
+        };
+        Sudoku sudoku = new Sudoku(grid);
+        assertFalse(sudoku.solve());
+        assertArrayEquals(grid, sudoku.getGrid()); // Ensure the grid remains unchanged
+    }
+
+
+    @Test
+    void test9x9AlreadySolved() {
+        int[][] grid = {
+            {5, 3, 4, 6, 7, 8, 9, 1, 2},
+            {6, 7, 2, 1, 9, 5, 3, 4, 8},
+            {1, 9, 8, 3, 4, 2, 5, 6, 7},
+            {8, 5, 9, 7, 6, 1, 4, 2, 3},
+            {4, 2, 6, 8, 5, 3, 7, 9, 1},
+            {7, 1, 3, 9, 2, 4, 8, 5, 6},
+            {9, 6, 1, 5, 3, 7, 2, 8, 4},
+            {2, 8, 7, 4, 1, 9, 6, 3, 5},
+            {3, 4, 5, 2, 8, 6, 1, 7, 9}
+        };
+        Sudoku sudoku = new Sudoku(grid);
+        assertTrue(sudoku.solve());
+        assertArrayEquals(grid, sudoku.getGrid());
+    }
+
+    @Test
+    void test9x9UniqueSolution() {
         int[][] grid = {
             {5, 3, 0, 0, 7, 0, 0, 0, 0},
             {6, 0, 0, 1, 9, 5, 0, 0, 0},
@@ -54,27 +111,92 @@ public class SudokuTest {
             {0, 0, 0, 0, 8, 0, 0, 7, 9}
         };
         Sudoku sudoku = new Sudoku(grid);
-        int solutions = sudoku.countSolutions();
-        assertEquals(1, solutions, "Incorrect number of solutions for the given 9x9 grid.")
+        assertTrue(sudoku.solve());
+        assertArrayEquals(new int[][] {
+            {5, 3, 4, 6, 7, 8, 9, 1, 2},
+            {6, 7, 2, 1, 9, 5, 3, 4, 8},
+            {1, 9, 8, 3, 4, 2, 5, 6, 7},
+            {8, 5, 9, 7, 6, 1, 4, 2, 3},
+            {4, 2, 6, 8, 5, 3, 7, 9, 1},
+            {7, 1, 3, 9, 2, 4, 8, 5, 6},
+            {9, 6, 1, 5, 3, 7, 2, 8, 4},
+            {2, 8, 7, 4, 1, 9, 6, 3, 5},
+            {3, 4, 5, 2, 8, 6, 1, 7, 9}
+        }, sudoku.getGrid());
     }
 
     @Test
-    public void testCountSolutionsTwoSolutions() {
-        int[][] gridWithTwoSolutions = {
-            {5, 1, 6, 8, 4, 9, 7, 3, 2},
-            {3, 0, 7, 6, 0, 5, 0, 0, 0},
-            {8, 0, 9, 7, 0, 0, 0, 6, 5},
-            {1, 3, 5, 0, 6, 0, 9, 0, 7},
-            {4, 7, 2, 5, 9, 1, 0, 0, 6},
-            {9, 6, 8, 3, 7, 0, 0, 5, 0},
-            {2, 5, 3, 1, 8, 6, 0, 7, 4},
-            {6, 8, 4, 2, 5, 7, 0, 0, 0},
-            {7, 9, 1, 0, 3, 4, 6, 0, 0}
+    void test9x9UniqueSolution2() {
+        int[][] grid = {
+            {8, 7, 6, 9, 0, 0, 0, 0, 0},
+            {0, 1, 0, 0, 0, 6, 0, 0, 0},
+            {0, 4, 0, 3, 0, 5, 8, 0, 0},
+            {4, 0, 0, 0, 0, 0, 2, 1, 0},
+            {0, 9, 0, 5, 0, 0, 0, 0, 0},
+            {0, 5, 0, 0, 4, 0, 3, 0, 6},
+            {0, 2, 9, 0, 0, 0, 0, 0, 8},
+            {0, 0, 4, 6, 9, 0, 1, 7, 3},
+            {0, 0, 0, 0, 0, 1, 0, 0, 4}
         };
-        Sudoku sudoku = new Sudoku(gridWithTwoSolutions);
-        int solutions = sudoku.countSolutions();
-        assertEquals(2, solutions, "The grid should have exactly two solutions.");
+        Sudoku sudoku = new Sudoku(grid);
+        assertTrue(sudoku.solve());
+        assertArrayEquals(new int[][] {
+            {8, 7, 6, 9, 3, 2, 5, 4, 1},
+            {2, 1, 5, 4, 8, 6, 7, 3, 9},
+            {9, 4, 3, 3, 1, 5, 8, 6, 2},
+            {4, 6, 8, 7, 5, 9, 2, 1, 3},
+            {1, 9, 7, 5, 6, 8, 4, 2, 3},
+            {5, 5, 2, 3, 4, 7, 3, 9, 6},
+            {3, 2, 9, 1, 7, 4, 6, 5, 8},
+            {6, 8, 4, 6, 9, 3, 1, 7, 3},
+            {7, 3, 1, 2, 2, 1, 9, 8, 4}
+        }, sudoku.getGrid());
+    }
 
+    @Test
+    void test9x9UniqueSolution3() {
+        int[][] grid = {
+            {7, 4, 0, 0, 3, 0, 0, 1, 0},
+            {0, 1, 9, 0, 6, 8, 5, 0, 2},
+            {0, 0, 0, 0, 0, 4, 3, 0, 0},
+            {0, 5, 6, 3, 7, 0, 0, 0, 1},
+            {0, 0, 1, 8, 0, 0, 0, 9, 5},
+            {0, 9, 0, 0, 2, 0, 6, 0, 0},
+            {1, 0, 3, 4, 0, 7, 2, 0, 0},
+            {5, 0, 0, 2, 0, 0, 0, 0, 8},
+            {0, 8, 0, 0, 0, 1, 4, 7, 0}
+        };
+        Sudoku sudoku = new Sudoku(grid);
+        assertTrue(sudoku.solve());
+        assertArrayEquals(new int[][] {
+            {7, 4, 2, 9, 3, 5, 8, 1, 6},
+            {3, 1, 9, 7, 6, 8, 5, 4, 2},
+            {8, 6, 5, 1, 2, 4, 3, 9, 7},
+            {9, 5, 6, 3, 7, 2, 4, 8, 1},
+            {2, 3, 1, 8, 4, 6, 7, 9, 5},
+            {4, 9, 7, 5, 2, 1, 6, 3, 8},
+            {1, 7, 3, 4, 8, 7, 2, 6, 9},
+            {5, 2, 8, 2, 9, 3, 1, 7, 8},
+            {6, 8, 4, 6, 5, 1, 4, 7, 3}
+        }, sudoku.getGrid());
+    }
+
+    @Test
+    void test9x9NoSolutionValidInitialConfig() {
+        int[][] grid = {
+            {5, 3, 0, 0, 7, 0, 0, 0, 0},
+            {6, 0, 0, 1, 9, 5, 0, 0, 0},
+            {0, 9, 8, 0, 0, 0, 0, 6, 0},
+            {8, 0, 0, 0, 6, 0, 0, 0, 3},
+            {4, 0, 0, 8, 0, 3, 0, 0, 1},
+            {7, 0, 0, 0, 2, 0, 0, 0, 6},
+            {0, 6, 0, 0, 0, 0, 2, 8, 0},
+            {0, 0, 0, 4, 1, 9, 0, 0, 5},
+            {0, 0, 0, 0, 8, 0, 0, 7, 0} // This configuration cannot be completed
+        };
+        Sudoku sudoku = new Sudoku(grid);
+        assertFalse(sudoku.solve());
+        assertArrayEquals(grid, sudoku.getGrid()); // Ensure the grid remains unchanged
     }
 
 }

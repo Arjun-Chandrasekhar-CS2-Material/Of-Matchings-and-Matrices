@@ -23,7 +23,6 @@ public class Matrix {
      * The implementation of this method is left to the students.
      * 
      * @return The determinant of the matrix.
-     * @throws IllegalArgumentException if the matrix is not square.
      */
     public int determinant() {
         // TODO: fill in this method

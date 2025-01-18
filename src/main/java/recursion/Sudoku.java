@@ -23,6 +23,8 @@ public class Sudoku
      *
      * We will use it for testing purposes to make sure that the grid contains the
      * correct contents after we call the solve method
+     * 
+     * @return the 2-D array encoding the sudoku puzzle
      */
     public int[][] getGrid()
     {

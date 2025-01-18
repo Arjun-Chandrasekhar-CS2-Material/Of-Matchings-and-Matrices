@@ -26,10 +26,8 @@ public class Matrix {
      * @throws IllegalArgumentException if the matrix is not square.
      */
     public int determinant() {
-        // Method body left blank for students to implement.
-        // The implementation should calculate and return the determinant of the matrix.
-        // Ensure that the matrix is square before attempting to calculate the determinant.
-        return 0;  // Placeholder return value
+        // TODO: fill in this method
+        return 0;
     }
 
     /**

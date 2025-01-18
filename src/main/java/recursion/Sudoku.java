@@ -28,18 +28,13 @@ public class Sudoku
     {
         return this.grid;
     }
-    
+
     /*
      * Attempts to find a unique solution to the sudoku puzzle. It will output true if
      * it managed to find a unique solution. It will output false if the puzzle cannot
      * be solved, or if more than one solution exists.
      * 
      * You should use recursive backtracking to attempt to solve it. 
-     * 
-     * Write a helper method that attempts to solve it starting from a particular point
-     * 
-     * Then, this method will attempt to use your helper method to attempt to solve it
-     * starting from the first square
      * 
      * If you manage to solve the grid, then you should leave the solution in the array
      * 
@@ -53,5 +48,4 @@ public class Sudoku
         // TODO: fill in this method (and any helper methods that you need)
         return false;
     }
-    
 }

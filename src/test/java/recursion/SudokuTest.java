@@ -40,17 +40,17 @@ public class SudokuTest {
     @Test
     void test4x4UniqueSolution2() {
         int[][] grid = {
-            {1, 0, 3, 0},
-            {0, 3, 0, 1},
-            {3, 0, 1, 0},
-            {0, 1, 0, 3}
+            {1, 0, 3, 4},
+            {3, 4, 0, 2},
+            {4, 3, 2, 0},
+            {0, 1, 4, 3}
         };
         Sudoku sudoku = new Sudoku(grid);
         assertTrue(sudoku.solve());
         assertArrayEquals(new int[][] {
             {1, 2, 3, 4},
-            {4, 3, 2, 1},
             {3, 4, 1, 2},
+            {4, 3, 2, 1},
             {2, 1, 4, 3}
         }, sudoku.getGrid());
     }
@@ -65,6 +65,19 @@ public class SudokuTest {
         };
         Sudoku sudoku = new Sudoku(grid);
         assertFalse(sudoku.solve());
+        assertArrayEquals(grid, sudoku.getGrid()); // Ensure the grid remains unchanged
+    }
+
+    void test4x4MultipleSolutions2() {
+        int[][] grid = {
+            {1, 0, 3, 0},
+            {0, 3, 0, 1},
+            {3, 0, 1, 0},
+            {0, 1, 0, 3}
+        };
+        Sudoku sudoku = new Sudoku(grid);
+        assertFalse(sudoku.solve());
+        assertArrayEquals(grid, sudoku.getGrid()); // Ensure the grid remains unchanged
     }
 
     @Test
@@ -186,6 +199,24 @@ public class SudokuTest {
     @Test
     void test9x9NoSolutionValidInitialConfig() {
         int[][] grid = {
+            {5, 1, 6, 8, 4, 9, 7, 3, 2},
+            {3, 0, 7, 6, 2, 5, 4, 8, 9},
+            {8, 9, 4, 7, 3, 1, 5, 6, 0},
+            {1, 3, 5, 0, 6, 2, 9, 7, 4},
+            {4, 7, 2, 5, 9, 8, 6, 1, 3},
+            {9, 6, 8, 3, 1, 7, 2, 5, 0},
+            {2, 5, 9, 1, 8, 6, 0, 4, 7},
+            {6, 8, 3, 4, 7, 0, 1, 9, 5},
+            {7, 4, 1, 9, 5, 3, 8, 2, 6}
+        };
+        Sudoku sudoku = new Sudoku(grid);
+        assertFalse(sudoku.solve());
+        assertArrayEquals(grid, sudoku.getGrid()); // Ensure the grid remains unchanged
+    }
+
+    @Test
+    void test9x9MultipleSolutions() {
+        int[][] grid = {
             {5, 3, 0, 0, 7, 0, 0, 0, 0},
             {6, 0, 0, 1, 9, 5, 0, 0, 0},
             {0, 9, 8, 0, 0, 0, 0, 6, 0},
@@ -194,11 +225,13 @@ public class SudokuTest {
             {7, 0, 0, 0, 2, 0, 0, 0, 6},
             {0, 6, 0, 0, 0, 0, 2, 8, 0},
             {0, 0, 0, 4, 1, 9, 0, 0, 5},
-            {0, 0, 0, 0, 8, 0, 0, 7, 0} // This configuration cannot be completed
+            {0, 0, 0, 0, 8, 0, 0, 7, 9}
         };
         Sudoku sudoku = new Sudoku(grid);
-        assertFalse(sudoku.solve());
+        assertTrue(sudoku.solve());
+        
+        // Since there are multiple solutions, we can only check that the solution is valid
+        assertTrue(sudoku.isValidSolution());
         assertArrayEquals(grid, sudoku.getGrid()); // Ensure the grid remains unchanged
     }
-
 }

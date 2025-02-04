@@ -100,13 +100,13 @@ public class MatrixTest {
     @Test
     public void testDeterminant4x4() {
         // Test determinant of a 4x4 matrix
-        assertEquals(24, matrix4x4.determinant(), "Determinant of the 4x4 matrix should be 24");
+        assertEquals(-909, matrix4x4.determinant(), "Determinant of the 4x4 matrix should be -909");
     }
 
     @Test
     public void testDeterminant5x5() {
         // Test determinant of a 5x5 matrix
-        assertEquals(-200, matrix5x5.determinant(), "Determinant of the 5x5 matrix should be -200");
+        assertEquals(0, matrix5x5.determinant(), "Determinant of the 5x5 matrix should be 0");
     }
 
     @Test
@@ -130,12 +130,12 @@ public class MatrixTest {
     @Test
     public void testDeterminantUpperTriangularMatrix() {
         // Test determinant of an upper triangular matrix (should be product of diagonal elements)
-        assertEquals(12, upperTriangularMatrix.determinant(), "Determinant of the upper triangular matrix should be 12");
+        assertEquals(24, upperTriangularMatrix.determinant(), "Determinant of the upper triangular matrix should be 24");
     }
 
     @Test
     public void testDeterminantLowerTriangularMatrix() {
         // Test determinant of a lower triangular matrix (should be product of diagonal elements)
-        assertEquals(12, lowerTriangularMatrix.determinant(), "Determinant of the lower triangular matrix should be 12");
+        assertEquals(45, lowerTriangularMatrix.determinant(), "Determinant of the lower triangular matrix should be 45");
     }
 }

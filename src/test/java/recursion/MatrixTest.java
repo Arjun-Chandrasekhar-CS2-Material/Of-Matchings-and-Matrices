@@ -21,20 +21,17 @@ public class MatrixTest {
     public void setUp() {
         // Initialize matrices for tests
         
-        // A simple 2x2 matrix with determinant 1 (1*1 - 2*3)
         matrix2x2 = new Matrix(new int[][]{
             {1, 2},
             {3, 4}
         });
         
-        // A simple 3x3 matrix (determinant = 0)
         matrix3x3 = new Matrix(new int[][]{
             {1, 2, 3},
             {0, 1, 4},
             {5, 6, 0}
         });
         
-        // A 4x4 matrix with determinant = 24 (manually calculated)
         matrix4x4 = new Matrix(new int[][]{
             {6, 1, 1, 3},
             {4, -2, 5, 1},
@@ -42,12 +39,10 @@ public class MatrixTest {
             {5, -3, 2, 4}
         });
         
-        // A 1x1 matrix with determinant equal to the value of its single element
         matrixOneElement = new Matrix(new int[][]{
             {5}
         });
         
-        // A 5x5 matrix (manually calculated determinant = -200)
         matrix5x5 = new Matrix(new int[][]{
             {1, 2, 3, 4, 5},
             {6, 7, 8, 9, 10},
@@ -56,7 +51,6 @@ public class MatrixTest {
             {21, 22, 23, 24, 25}
         });
         
-        // Identity matrix (determinant = 1)
         identityMatrix = new Matrix(new int[][]{
             {1, 0, 0},
             {0, 1, 0},
@@ -70,14 +64,12 @@ public class MatrixTest {
             {0, 0, 0}
         });
 
-        // Upper triangular matrix (determinant = 12)
         upperTriangularMatrix = new Matrix(new int[][]{
             {1, 2, 3},
             {0, 4, 5},
             {0, 0, 6}
         });
 
-        // Lower triangular matrix (determinant = 12)
         lowerTriangularMatrix = new Matrix(new int[][]{
             {1, 0, 0},
             {4, 5, 0},

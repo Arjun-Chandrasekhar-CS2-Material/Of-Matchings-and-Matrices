@@ -1,3 +1,4 @@
+package recursion;
 /*
  * Class with a main method if you want to test the code without using the unit tests
  */

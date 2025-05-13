@@ -68,6 +68,7 @@ public class SudokuTest {
         assertArrayEquals(grid, sudoku.getGrid()); // Ensure the grid remains unchanged
     }
 
+    @Test
     void test4x4MultipleSolutions2() {
         int[][] grid = {
             {1, 0, 3, 0},

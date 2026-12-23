@@ -130,4 +130,11 @@ public class MatrixTest {
         // Test determinant of a lower triangular matrix (should be product of diagonal elements)
         assertEquals(45, lowerTriangularMatrix.determinant(), "Determinant of the lower triangular matrix should be 45");
     }
+
+    @Test
+    public void testWorksheetCustomMatrix() {
+        // Write a test for the matrix and verified determinant from your in-class worksheet.
+       
+    }
+
 }

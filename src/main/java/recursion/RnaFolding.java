@@ -14,6 +14,10 @@ public class RnaFolding {
     /**
      * Returns the maximum number of non-crossing Watson-Crick base pairs
      * possible in the given RNA strand.
+     * 
+     * @param rna a String represent a linear RNA sequence
+     * 
+     * @return the maximum number of non-crossing base-pairings that are possible for rna
      */
     public static int maxBasePairs(String rna) {
         // TODO: Call maxBasePairsHelper with the full index range of rna.
@@ -29,6 +33,15 @@ public class RnaFolding {
      * interval, or pair lo with a compatible base j later in the interval and
      * combine the optimal non-crossing matchings inside (lo + 1, j - 1) and
      * after (j + 1, hi).
+     * 
+     * @param rna a String represent a linear RNA sequence
+     * 
+     * @param lo the leftmost index of the substring of rna that we are currently examining
+     * 
+     * @param hi the rightmost index of the substring of rna that we are currently examining
+     * 
+     * @return the maximum number of non-crossing base-pairings that are possible within 
+     * the sustring of rna spanning the indices lo to hi
      */
     private static int maxBasePairsHelper(String rna, int lo, int hi) {
         // TODO: Implement the base cases and recursive interval choices.

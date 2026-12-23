@@ -1,4 +1,4 @@
-# Recursion puzzles
+# Of Matchings and Matrices
 
 In this project you will write two recursive methods. One of them will be used for solving sudoku puzzles, and one of them will be used for calculating matrix determinants.
 
@@ -6,7 +6,7 @@ Here is the [project writeup](https://docs.google.com/document/d/1-93Kry8e9AWKys
 
 ## Code to Write
 
-Fill in the `solve` method in `Sudoku.java` and the `determinant` method in `Matrix.java`.
+Fill in the `determinant` method in `Matrix.java` and the `maxBasePairs` and `maxBasePairsHelper` methods in RNAFolding.java. Additionally, add the two custom tests that you came up with on the [in-class worksheet](https://docs.google.com/document/d/1AUIViz7wok61q0LVdO_ROENJ7w4K7FXLHZhq-xUzflA/edit?usp=sharing) to `MatrixTest.java` and `RnaFoldingTest.java`.
 
 ## Unit Testing
 

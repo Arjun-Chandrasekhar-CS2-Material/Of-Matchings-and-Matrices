@@ -115,4 +115,11 @@ class RnaFoldingTest {
     void testUGGAAUUCC() {
         assertEquals(4, RnaFolding.maxBasePairs("UGGAAUUCC"));
     }
+
+    @Test
+    public void testWorksheetCustomRna() {
+        // Write a test for the RNA sequence and partner-verified max pair count from your in-class worksheet.
+        
+    }
+
 }
